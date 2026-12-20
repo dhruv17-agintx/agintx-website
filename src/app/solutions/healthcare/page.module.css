@@ -7,30 +7,6 @@
   margin-top: 14px;
 }
 
-.core {
-  background: var(--bg-subtle);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.coreGrid {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 48px;
-  align-items: start;
-}
-
-.coreList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.coreItem {
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -46,7 +22,9 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   text-decoration: none;
-  transition: box-shadow var(--transition-md), border-color var(--transition-md);
+  transition:
+    box-shadow var(--transition-md),
+    border-color var(--transition-md);
 }
 
 .card:hover {
@@ -114,8 +92,7 @@
 }
 
 @media (max-width: 800px) {
-  .grid,
-  .coreGrid {
+  .grid {
     grid-template-columns: 1fr;
   }
   .medicineInner {

@@ -17,9 +17,12 @@ export default function MedicineVerticalPage() {
   return (
     <section className={styles.page}>
       <div className="container">
-        <div className="eyebrow">{med.prefix}</div>
+        <div className="eyebrow">Healthcare</div>
         <h1 className="text-h1">{med.headline}</h1>
-        <p className="text-body-lg text-secondary" style={{ marginTop: 12, maxWidth: 640 }}>
+        <p
+          className="text-body-lg text-secondary"
+          style={{ marginTop: 12, maxWidth: 640 }}
+        >
           {med.subheadline}
         </p>
 
@@ -27,24 +30,40 @@ export default function MedicineVerticalPage() {
           {med.useCases.map((uc) => (
             <div key={uc.title} className={styles.card}>
               <h2 className="text-h3">{uc.title}</h2>
-              <p className="text-body-sm text-secondary" style={{ marginTop: 8 }}>{uc.desc}</p>
+              <p
+                className="text-body-sm text-secondary"
+                style={{ marginTop: 8 }}
+              >
+                {uc.desc}
+              </p>
             </div>
           ))}
         </div>
 
         <div className={styles.banner}>
           <div className="eyebrow">Payments & integration</div>
-          <h2 className="text-h3">10 productized revenue-cycle modules</h2>
-          <p className="text-body text-secondary" style={{ marginTop: 8, marginBottom: 16, maxWidth: 520 }}>
-            Eligibility, EDI 837/835 recon, denials, telehealth ledger, lab charge capture, pharmacy BI,
-            dental attachments, VBC RAF, behavioral superbills, and the payer FHIR gateway.
+          <h2 className="text-h3">10 revenue cycle workflows</h2>
+          <p
+            className="text-body text-secondary"
+            style={{ marginTop: 8, marginBottom: 16, maxWidth: 520 }}
+          >
+            Try a coverage check or follow a claim through billing and payment.
+            Each example uses synthetic records.
           </p>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <Link href="/solutions/healthcare" className="btn btn-primary" id="med-to-healthcare">
-              Open healthcare hub
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <Link
+              href="/solutions/healthcare"
+              className="btn btn-primary"
+              id="med-to-healthcare"
+            >
+              All healthcare demos
             </Link>
             {HEALTHCARE_PRODUCTS.slice(0, 3).map((p) => (
-              <Link key={p.slug} href={p.demoHref} className="btn btn-secondary btn-sm">
+              <Link
+                key={p.slug}
+                href={p.demoHref}
+                className="btn btn-secondary btn-sm"
+              >
                 {p.domain.split("&")[0].trim()}
               </Link>
             ))}

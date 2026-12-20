@@ -11,8 +11,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true }); // silently drop
     }
 
-    if (!name || !email) {
-      return NextResponse.json({ error: "Name and email are required" }, { status: 400 });
+    if (
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof company !== "string" ||
+      !company.trim() ||
+      typeof email !== "string" ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+    ) {
+      return NextResponse.json(
+        { error: "A name, company and valid email are required" },
+        { status: 400 },
+      );
     }
 
     // Build email body
@@ -30,7 +40,7 @@ Message:
 ${message || "No message provided."}
     `.trim();
 
-    // Try to send via SMTP if configured, otherwise log
+    // Never report a delivery or log contact details when mail is disabled.
     if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
       const transporter = nodemailer.createTransport({
         host: process.env.SMTP_HOST,
@@ -50,8 +60,7 @@ ${message || "No message provided."}
         text,
       });
     } else {
-      // Development fallback — log to console
-      console.log("[DEMO REQUEST]", text);
+      return NextResponse.json({ ok: true, preview: true });
     }
 
     return NextResponse.json({ ok: true });

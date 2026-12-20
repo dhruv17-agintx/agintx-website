@@ -26,11 +26,12 @@ export default function DemoShell({ product, scenarios }: Props) {
   const [revealed, setRevealed] = useState(0);
   const [done, setDone] = useState(false);
 
-  useEffect(() => {
+  function chooseScenario(id: string) {
+    setScenarioId(id);
     setRunning(false);
     setRevealed(0);
     setDone(false);
-  }, [scenarioId]);
+  }
 
   useEffect(() => {
     if (!running || !scenario) return;
@@ -61,7 +62,7 @@ export default function DemoShell({ product, scenarios }: Props) {
     <div className={styles.page}>
       <div className="container">
         <div className={styles.banner} role="status">
-          Demo environment · synthetic data · not PHI · UHIC sandbox
+          Demo environment · All patient records are synthetic.
         </div>
 
         <nav className={styles.crumb} aria-label="Breadcrumb">
@@ -74,13 +75,14 @@ export default function DemoShell({ product, scenarios }: Props) {
 
         <div className={styles.headerRow}>
           <div>
-            <div className="eyebrow">{product.number} · {product.domain}</div>
+            <div className="eyebrow">
+              {product.number} · {product.domain}
+            </div>
             <h1 className="text-h2">{product.name}</h1>
             <p className="text-body text-secondary" style={{ marginTop: 10, maxWidth: 640 }}>
               {product.summary}
             </p>
           </div>
-          <div className={styles.acv}>{product.acv}</div>
         </div>
 
         <ol className={styles.steps}>
@@ -101,10 +103,13 @@ export default function DemoShell({ product, scenarios }: Props) {
                   key={s.id}
                   type="button"
                   className={`${styles.scenarioBtn} ${s.id === scenario.id ? styles.scenarioActive : ""}`}
-                  onClick={() => setScenarioId(s.id)}
+                  aria-pressed={scenarioId === s.id}
+                  onClick={() => chooseScenario(s.id)}
                 >
                   {s.label}
-                  <span className={styles.kind}>{s.kind === "exception" ? "exception" : "happy path"}</span>
+                  <span className={styles.kind}>
+                    {s.kind === "exception" ? "exception" : "standard"}
+                  </span>
                 </button>
               ))}
             </div>
@@ -144,7 +149,9 @@ export default function DemoShell({ product, scenarios }: Props) {
                 </dl>
                 <ul className={styles.notes}>
                   {scenario.result.notes.map((n) => (
-                    <li key={n} className={styles.note}>{n}</li>
+                    <li key={n} className={styles.note}>
+                      {n}
+                    </li>
                   ))}
                 </ul>
                 <div className={styles.ctaRow}>
@@ -153,10 +160,10 @@ export default function DemoShell({ product, scenarios }: Props) {
                     className="btn btn-primary"
                     id={`request-live-${product.slug}`}
                   >
-                    Request live demo
+                    Request a demo
                   </Link>
                   <Link href="/solutions/healthcare" className="btn btn-secondary">
-                    All healthcare modules
+                    All healthcare demos
                   </Link>
                 </div>
               </div>

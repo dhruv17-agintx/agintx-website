@@ -25,8 +25,12 @@
   margin-bottom: 12px;
 }
 
-.crumb a { color: var(--accent); }
-.crumb a:hover { text-decoration: underline; }
+.crumb a {
+  color: var(--accent);
+}
+.crumb a:hover {
+  text-decoration: underline;
+}
 
 .headerRow {
   display: flex;
@@ -113,7 +117,9 @@
   color: var(--text-secondary);
 }
 
-.scenarioBtn:hover { border-color: var(--gray-300); }
+.scenarioBtn:hover {
+  border-color: var(--gray-300);
+}
 
 .scenarioActive {
   border-color: var(--accent);
@@ -183,10 +189,18 @@
   margin-top: 5px;
 }
 
-.dotOk { background: var(--green-500); }
-.dotWarn { background: var(--amber-500); }
-.dotError { background: var(--red-500); }
-.dotPending { background: var(--gray-300); }
+.dotOk {
+  background: var(--green-500);
+}
+.dotWarn {
+  background: var(--amber-500);
+}
+.dotError {
+  background: var(--red-500);
+}
+.dotPending {
+  background: var(--gray-300);
+}
 
 .tool {
   font-family: var(--font-mono);
@@ -293,7 +307,9 @@
   .navGrid {
     grid-template-columns: 1fr 1fr;
   }
-  .headerRow { flex-direction: column; }
+  .headerRow {
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 600px) {
@@ -301,5 +317,22 @@
   .navGrid,
   .layout {
     grid-template-columns: 1fr;
+  }
+}
+
+.layout > *,
+.traceItem > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    padding: 16px;
+  }
+  .ctaRow a {
+    white-space: normal;
   }
 }

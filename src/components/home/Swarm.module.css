@@ -1,0 +1,30 @@
+.swarm {
+  position: relative;
+  user-select: none;
+}
+.swarm canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 7/6;
+}
+.swarm button {
+  position: absolute;
+  right: var(--playback-inset, 6%);
+  bottom: 5%;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  background: #ffffffcf;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+}
+.swarm button:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}

@@ -1,103 +1,124 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import styles from "./Header.module.css";
 import AgintXLogo from "./AgintXLogo";
+import Arrow from "./Arrow";
+import s from "./Header.module.css";
 
-const NAV_LINKS = [
-  { href: "/solutions", label: "Solutions" },
-  { href: "/rfp-finder", label: "RFP Finder" },
-  { href: "/platform",  label: "Platform" },
-  { href: "/pricing",   label: "Pricing" },
-  { href: "/docs",      label: "Docs" },
+const links = [
+  ["/platform", "Platform"],
+  ["/solutions", "Solutions"],
+  ["/pricing", "Pricing"],
+  ["/docs", "Docs"],
 ];
 
-function isActive(pathname: string, href: string) {
-  if (href === "/rfp-finder") {
-    return pathname.startsWith("/rfp-finder") || pathname.includes("rfp-intelligence");
-  }
-  if (href === "/solutions") {
-    return pathname.startsWith("/solutions") && !pathname.includes("rfp-intelligence");
-  }
-  return pathname === href;
-}
+const examples = [
+  ["/#workflow", "Interactive workflow"],
+  ["/rfp-finder", "RFP Finder"],
+  ["/solutions/healthcare", "Healthcare demos"],
+];
 
 export default function Header() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  const [examplesOpen, setExamplesOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const examplesBtn = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
+
+  function close() {
+    setOpen(false);
+    setExamplesOpen(false);
+  }
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => setMenuOpen(false), [pathname]);
+    function dismiss(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) close();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (examplesOpen) examplesBtn.current?.focus();
+      else if (open) menu.current?.focus();
+      close();
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("popstate", close);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("popstate", close);
+    };
+  }, [open, examplesOpen]);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
-      <div className={styles.inner}>
-        <Link href="/" className={styles.logo} aria-label="AgintX Home">
+    <header
+      ref={header}
+      className={s.header}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+    >
+      <div className={`container-wide ${s.inner}`}>
+        <Link href="/" aria-label="AgintX home" onClick={close}>
           <AgintXLogo />
         </Link>
-
-        <nav className={styles.nav} aria-label="Main navigation">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`${styles.navLink} ${isActive(pathname, link.href) ? styles.active : ""}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className={styles.actions}>
-          <Link href="/demo" className="btn btn-secondary btn-sm">
-            Request Demo
-          </Link>
-          <Link href="/demo" className="btn btn-primary btn-sm">
-            Get Started
-          </Link>
-        </div>
-
         <button
-          className={styles.menuToggle}
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
+          className={s.menu}
+          ref={menu}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-controls="main-nav"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
         >
-          <span className={`${styles.bar} ${menuOpen ? styles.barTop : ""}`} />
-          <span className={`${styles.bar} ${menuOpen ? styles.barMid : ""}`} />
-          <span className={`${styles.bar} ${menuOpen ? styles.barBot : ""}`} />
+          <span />
+          <span />
         </button>
-      </div>
-
-      {/* Mobile menu */}
-      <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ""}`}>
-        <nav className={styles.mobileNav}>
-          {NAV_LINKS.map((link) => (
+        <nav id="main-nav" className={s.nav} aria-label="Main" data-open={open}>
+          {links.map(([href, label]) => (
             <Link
-              key={link.href}
-              href={link.href}
-              className={`${styles.mobileNavLink} ${isActive(pathname, link.href) ? styles.active : ""}`}
+              key={href}
+              href={href}
+              onClick={close}
+              aria-current={
+                path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined
+              }
             >
-              {link.label}
+              {label}
             </Link>
           ))}
-          <div className={styles.mobileCtas}>
-            <Link href="/demo" className="btn btn-secondary" style={{ width: "100%", justifyContent: "center" }}>
-              Request Demo
-            </Link>
-            <Link href="/demo" className="btn btn-primary" style={{ width: "100%", justifyContent: "center" }}>
-              Get Started
-            </Link>
+          <div
+            className={s.examples}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) setExamplesOpen(false);
+            }}
+          >
+            <button
+              ref={examplesBtn}
+              aria-expanded={examplesOpen}
+              aria-controls="examples"
+              onClick={() => setExamplesOpen(!examplesOpen)}
+            >
+              Demos{" "}
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.5" fill="none" />
+              </svg>
+            </button>
+            <div id="examples" className={s.popover} data-open={examplesOpen}>
+              {examples.map(([href, label]) => (
+                <Link key={href} href={href} onClick={close}>
+                  {label}
+                  <Arrow size={15} />
+                </Link>
+              ))}
+            </div>
           </div>
         </nav>
+        <Link className={`btn btn-sm ${s.demo}`} href="/demo" onClick={close}>
+          Request a demo <Arrow size={16} />
+        </Link>
       </div>
     </header>
   );

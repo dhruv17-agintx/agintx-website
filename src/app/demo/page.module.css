@@ -1,57 +1,32 @@
 .page {
-  position: relative;
-  padding-top: 100px;
-  padding-bottom: 96px;
-  min-height: 100vh;
-  overflow: hidden;
+  background: var(--bg-subtle);
+  padding-block: calc(var(--nav-height) + clamp(40px, 6vw, 96px)) 96px;
 }
-
-.glow {
-  position: absolute;
-  top: 0; right: 0;
-  width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
-  pointer-events: none;
-}
-
 .inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: flex-start;
+  grid-template-columns: 1fr 1.33fr;
+  gap: 7%;
+  align-items: start;
 }
-
 .left {
-  position: sticky;
-  top: 100px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  padding-top: 28px;
 }
-
-.heading { margin-top: 12px; }
-
-.subtext { max-width: 420px; }
-
-.expects {
-  background: var(--navy-800);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 24px;
+.contact {
+  margin-top: 24px;
+  color: var(--text-secondary);
 }
-
-.trustBadges {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+.contact a {
+  color: var(--accent);
 }
-
-/* ─── Form ──────────────────────────────────────── */
+.success button {
+  margin-top: 24px;
+}
 .right {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-2xl);
-  padding: 40px;
+  border-radius: var(--radius-xl);
+  padding: clamp(20px, 3vw, 40px);
+  box-shadow: var(--shadow-lg);
 }
 
 .form {
@@ -85,8 +60,8 @@
 }
 
 .error {
-  background: rgba(255,77,106,0.08);
-  border: 1px solid rgba(255,77,106,0.25);
+  background: rgba(255, 77, 106, 0.08);
+  border: 1px solid rgba(255, 77, 106, 0.25);
   border-radius: var(--radius-md);
   padding: 12px 16px;
   font-size: 0.875rem;
@@ -98,13 +73,17 @@
   display: inline-block;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(10,15,30,0.3);
+  border: 2px solid rgba(10, 15, 30, 0.3);
   border-top-color: var(--navy-900);
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 }
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* ─── Success ──────────────────────────────────── */
 .success {
@@ -118,16 +97,24 @@
 
 .successIcon {
   margin-bottom: 24px;
-  animation: fadeInUp 0.5s ease both;
 }
 
 /* ─── Responsive ─────────────────────────────────── */
 @media (max-width: 900px) {
-  .inner { grid-template-columns: 1fr; gap: 40px; }
-  .left { position: static; }
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .left {
+    padding-top: 0;
+  }
 }
 
 @media (max-width: 600px) {
-  .right { padding: 24px; }
-  .formRow { grid-template-columns: 1fr; }
+  .right {
+    padding: 24px;
+  }
+  .formRow {
+    grid-template-columns: 1fr;
+  }
 }

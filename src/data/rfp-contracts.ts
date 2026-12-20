@@ -27,7 +27,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-dod-cloud-2026",
     solicitationNumber: "W56KGY-26-R-0042",
-    title: "Next-Gen Multi-Cloud Edge AI Orchestration & Tactical Mesh",
+    title: "Cloud and edge monitoring for isolated networks",
     agency: "U.S. Department of Defense (Defense Information Systems Agency)",
     industry: "Defense & Aerospace",
     contractCeiling: 18500000,
@@ -40,8 +40,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "541512 - Computer Systems Design Services",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Fort Meade, MD / Remote Tactical Enclaves",
-    summary:
-      "Enterprise autonomous agent architecture for multi-cloud telemetry synthesis, low-latency tactical edge reasoning, and zero-trust data synchronization across air-gapped SCIF environments.",
+    summary: "Combine telemetry from multiple clouds and process it locally in air-gapped facilities with strict access controls.",
     mandatoryRequirements: [
       "FedRAMP High or DoD IL-6 Provisional Authorization",
       "Multi-agent DAG orchestration with deterministic human-in-the-loop gates",
@@ -55,7 +54,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-cms-fhir-interop-2026",
     solicitationNumber: "CMS-2026-RFP-0914",
-    title: "Nationwide Payer Interoperability & Automated FHIR US Core 3.1.1 Gateway",
+    title: "Patient access and provider directories with FHIR",
     agency: "Centers for Medicare & Medicaid Services (CMS)",
     industry: "Healthcare & Pharma",
     contractCeiling: 12400000,
@@ -68,8 +67,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "541511 - Custom Computer Programming Services",
     setAside: "Small Business Set-Aside",
     placeOfPerformance: "Baltimore, MD / National Telework",
-    summary:
-      "Modernization of CMS patient access APIs, provider directory sync, and automated prior authorization exchange matching CMS-0057-F mandate requirements.",
+    summary: "Update patient access APIs, keep provider directories current and exchange prior authorization requests under CMS-0057-F.",
     mandatoryRequirements: [
       "HIPAA / HITECH certification with dedicated PHI de-identification pipeline",
       "Certified HL7 FHIR US Core 3.1.1 & Da Vinci Payer Data Exchange (PDex)",
@@ -83,7 +81,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-sec-finra-aml-2026",
     solicitationNumber: "SECHQ1-26-R-0118",
-    title: "Autonomous Cross-Market Trade Surveillance & AML Anomaly Detection",
+    title: "Trade surveillance across exchanges",
     agency: "Securities and Exchange Commission (SEC)",
     industry: "Financial Services",
     contractCeiling: 8750000,
@@ -96,8 +94,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "523999 - Miscellaneous Financial Investment Activities",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Washington, DC",
-    summary:
-      "Implementation of high-throughput agentic graph analysis to detect spoofing, wash trading, cross-exchange market abuse, and automated FinCEN SAR filing readiness.",
+    summary: "Spot unusual trading activity across markets and assemble transaction records for suspicious activity reports.",
     mandatoryRequirements: [
       "Processing of 500M+ daily Level-2 order book events with graph neural models",
       "Deterministic explainability of every flagged trade anomaly",
@@ -111,7 +108,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-doe-grid-predictive-2026",
     solicitationNumber: "DE-SOL-0014283",
-    title: "Smart Grid Extreme Weather Resilience & Outage Predictive Telemetry",
+    title: "Power outage forecasts during severe weather",
     agency: "U.S. Department of Energy (Office of Electricity)",
     industry: "Energy & Utilities",
     contractCeiling: 24000000,
@@ -124,8 +121,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "221122 - Electric Power Distribution",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Golden, CO / Multi-Regional Utilities",
-    summary:
-      "Enterprise AI platform linking SCADA substation telemetry with satellite weather forecasting to predict grid failure nodes 48 hours prior to severe winter and hurricane events.",
+    summary: "Combine substation readings with satellite forecasts to identify equipment at risk 48 hours before severe winter storms or hurricanes.",
     mandatoryRequirements: [
       "Full compliance with NERC CIP cyber security standards",
       "Real-time ingestion of IEEE C37.118 synchrophasor PMU telemetry",
@@ -139,7 +135,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-va-claims-edi-2026",
     solicitationNumber: "36C10B26R0019",
-    title: "Automated Community Care Network Claims Adjudication & EDI 837/835 Recon",
+    title: "Community care claims and payment reconciliation",
     agency: "Department of Veterans Affairs (Veterans Health Administration)",
     industry: "Healthcare & Pharma",
     contractCeiling: 32000000,
@@ -152,8 +148,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "541519 - Other Computer Related Services",
     setAside: "Service-Disabled Veteran-Owned Small Business (SDVOSB) / Teaming",
     placeOfPerformance: "Austin, TX / Remote",
-    summary:
-      "Autonomous revenue cycle management engine to eliminate 1.2M+ backlog of non-VA community care claims, automating 837/835 variance detection and fee schedule verification.",
+    summary: "Review a backlog of more than 1.2 million non-VA claims. Compare 837 claims with 835 payments and check the applicable fee schedule.",
     mandatoryRequirements: [
       "VA Enterprise Cloud (VEC) AWS/Azure environment compatibility",
       "Automated CARC/RARC denial reason code classification and appeal drafting",
@@ -167,7 +162,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-dot-freight-corridor-2026",
     solicitationNumber: "693JJ326R000014",
-    title: "Autonomous Multi-Modal Freight Corridor Logistics & Port Dwell Optimization",
+    title: "Freight transfers and container delays at US ports",
     agency: "Federal Highway Administration & Maritime Administration (MARAD)",
     industry: "Logistics & Supply Chain",
     contractCeiling: 6500000,
@@ -180,8 +175,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "488510 - Freight Transportation Arrangement",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Long Beach, CA & Tacoma, WA Corridors",
-    summary:
-      "AI platform for predicting container dwell times, optimizing intermodal drayage rail handoffs, and eliminating port demurrage penalties across top 10 US shipping gateways.",
+    summary: "Estimate how long containers will stay at ten major US shipping gateways. Coordinate truck and rail pickups to avoid late collection fees.",
     mandatoryRequirements: [
       "Integration with live terminal operating systems (TOS) and EDI 204/214 streams",
       "Dynamic spot vs. contract rate arbitrage modeling",
@@ -195,7 +189,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-gsa-saas-onboarding-2026",
     solicitationNumber: "47QTCB26R0028",
-    title: "Federal Enterprise SaaS Data Migration & Secure Tenant Onboarding Engine",
+    title: "Federal agency data migration to cloud software",
     agency: "General Services Administration (Federal Acquisition Service)",
     industry: "Cloud & Enterprise Tech",
     contractCeiling: 4800000,
@@ -208,8 +202,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "541512 - Computer Systems Design Services",
     setAside: "Small Business Set-Aside",
     placeOfPerformance: "Washington, DC / Virtual",
-    summary:
-      "Automated data ingestion and schema transformation platform to accelerate federal agency onboarding from legacy on-premises databases into FedRAMP SaaS solutions.",
+    summary: "Move records from on-site databases to FedRAMP cloud services and map fields to the new software during onboarding.",
     mandatoryRequirements: [
       "Zero-downtime ETL with automatic entity de-duplication and PII masking",
       "Automated SAML 2.0 / PIV / CAC smartcard authentication binding",
@@ -223,7 +216,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-state-fl-proptech-2026",
     solicitationNumber: "FL-DMS-26-4418",
-    title: "Commercial Property Portfolio Underwriting & Municipal Zoning AI",
+    title: "Commercial leases and local zoning",
     agency: "Florida Department of Management Services (Real Estate Division)",
     industry: "Real Estate (PropTech)",
     contractCeiling: 3200000,
@@ -236,8 +229,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "531390 - Other Activities Related to Real Estate",
     setAside: "State Commercial Competitive Bid",
     placeOfPerformance: "Tallahassee, FL & Statewide Regional Portfolios",
-    summary:
-      "Automated lease abstraction, rent roll verification, and municipal GIS zoning density analysis for state-owned and leased commercial facility acquisitions.",
+    summary: "Summarize leases, verify rent rolls and check zoning limits for properties the state plans to buy or lease.",
     mandatoryRequirements: [
       "Automated extraction of financial T12 operating statements and rent rolls",
       "GIS parcel analysis computing allowable FAR, setback, and parking zoning density",
@@ -251,7 +243,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-nasa-aero-mfg-2026",
     solicitationNumber: "80JSC026R0081",
-    title: "Edge Computer Vision & Acoustic Tool Wear Bottleneck Detection",
+    title: "Defects and tool wear in CNC machining",
     agency: "National Aeronautics and Space Administration (Johnson Space Center)",
     industry: "Manufacturing & Aerospace",
     contractCeiling: 5400000,
@@ -264,8 +256,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "336414 - Guided Missile and Space Vehicle Manufacturing",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Houston, TX / Michoud Assembly Facility, LA",
-    summary:
-      "Sub-millimeter visual defect detection and acoustic telemetry monitoring on 5-axis CNC titanium machining cells to prevent tool breakage and assembly line bottlenecks.",
+    summary: "Use cameras to spot defects smaller than a millimeter and acoustic sensors to check tool wear on five-axis machines cutting titanium.",
     mandatoryRequirements: [
       "Edge inferencing running at 60 FPS without external cloud dependency",
       "Acoustic frequency analysis detecting cutting tool micro-fractures",
@@ -279,7 +270,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-ed-credential-hub-2026",
     solicitationNumber: "ED-IES-26-R-0033",
-    title: "Automated Academic Credential Verification & Title IV Compliance Packaging",
+    title: "International transfer credits and financial aid records",
     agency: "U.S. Department of Education (Institute of Education Sciences)",
     industry: "Education & EdTech",
     contractCeiling: 2800000,
@@ -292,8 +283,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "611710 - Educational Support Services",
     setAside: "Small Business Set-Aside",
     placeOfPerformance: "Washington, DC / National Portal",
-    summary:
-      "Automated evaluation of international student transcripts, foreign course articulation equivalencies, and packaging of institutional Title IV financial aid audit evidence.",
+    summary: "Evaluate international transcripts for equivalent courses and gather the records needed for a Title IV financial aid audit.",
     mandatoryRequirements: [
       "Multi-lingual OCR translation and grading scale conversion for 80+ countries",
       "Real-time IPEDS and state board continuing education (CE) ledger integration",
@@ -307,7 +297,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-doj-legal-redlining-2026",
     solicitationNumber: "15JPSS26R00000012",
-    title: "Cross-Jurisdiction Contract Redlining & Litigation e-Discovery Triage Engine",
+    title: "Contract review and litigation records",
     agency: "U.S. Department of Justice (Civil Division)",
     industry: "Legal & Compliance",
     contractCeiling: 7200000,
@@ -320,8 +310,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "541199 - All Other Legal Services",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Washington, DC",
-    summary:
-      "AI contract review assistant to enforce standard government contracting clauses, flag unauthorized liability caps, and rank responsive litigation discovery documents with attorney-client privilege detection.",
+    summary: "Check government contracts for changes to standard terms and liability limits. Rank documents for discovery and flag potentially privileged material for review.",
     mandatoryRequirements: [
       "Zero-retention enclave ensuring attorney-client work product immunity",
       "Automated redlining against FAR / DFARS mandatory clauses with fallback rationale",
@@ -335,7 +324,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-usda-retail-supply-2026",
     solicitationNumber: "12314426R0005",
-    title: "Dynamic Agricultural Commodity Pricing & Omnichannel Food Distribution Sync",
+    title: "Regional food inventory and demand forecasts",
     agency: "U.S. Department of Agriculture (Agricultural Marketing Service)",
     industry: "Retail & E-Commerce",
     contractCeiling: 4100000,
@@ -348,8 +337,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "424410 - General Line Grocery Merchant Wholesalers",
     setAside: "Total Small Business",
     placeOfPerformance: "Kansas City, MO / Multi-Regional Distribution Centers",
-    summary:
-      "Real-time inventory synchronization and dynamic demand forecasting across regional food banks, school lunch distribution hubs, and commercial grocery suppliers.",
+    summary: "Keep stock counts current across food banks, school meal programs and grocery suppliers. Forecast demand by region.",
     mandatoryRequirements: [
       "Cross-platform inventory sync supporting EDI 850/856/810 purchase orders",
       "Dynamic price elasticity modeling with minimum margin floor protection",
@@ -363,7 +351,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-nih-clinical-trial-2027",
     solicitationNumber: "75N95026R00019",
-    title: "Multi-Center Oncology Clinical Trial Protocol & CDISC Data Harmonizer",
+    title: "Consistent trial data across oncology centers",
     agency: "National Institutes of Health (National Cancer Institute)",
     industry: "Healthcare & Pharma",
     contractCeiling: 16200000,
@@ -376,8 +364,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "541714 - Research and Development in Biotechnology",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Bethesda, MD / 45 Participating Research Centers",
-    summary:
-      "Automated conversion of multi-site electronic health records into FDA 21 CFR Part 11 compliant CDISC SDTM/ADaM datasets for accelerated phase-III oncology clinical trials.",
+    summary: "Convert patient records from multiple sites into CDISC SDTM and ADaM datasets for Phase III oncology trials under 21 CFR Part 11.",
     mandatoryRequirements: [
       "Automated PHI de-identification and patient identity linkage without re-identification risk",
       "Native transformation pipelines from Epic/Cerner FHIR bundles into CDISC standards",
@@ -391,7 +378,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-city-nyc-smart-water-2027",
     solicitationNumber: "DEP-2026-SOL-771",
-    title: "AMI Smart Meter Water Theft Detection & Infrastructure Anomaly Monitoring",
+    title: "Water leaks and unusual meter readings",
     agency: "New York City Department of Environmental Protection (DEP)",
     industry: "Energy & Utilities",
     contractCeiling: 9800000,
@@ -404,8 +391,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "221310 - Water Supply and Irrigation Systems",
     setAside: "Competitive Municipal Bid",
     placeOfPerformance: "New York, NY (All 5 Boroughs)",
-    summary:
-      "Machine learning analysis of 830,000 smart water meter telemetry streams to detect municipal water main leaks, acoustic pressure drops, and unmetered commercial bypass theft.",
+    summary: "Review readings from 830,000 smart meters for pressure drops, leaks in city mains and unmetered commercial use.",
     mandatoryRequirements: [
       "Daily processing of 25M+ telemetry readings across 830,000 endpoint meters",
       "Acoustic anomaly detection isolating water main fractures within 10-meter accuracy",
@@ -419,7 +405,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
   {
     id: "rfp-faa-air-traffic-telemetry-2027",
     solicitationNumber: "693KA8-26-R-0005",
-    title: "NextGen Air Traffic Telemetry Anomaly Detection & Predictive MRO Agent",
+    title: "Aircraft equipment monitoring and maintenance planning",
     agency: "Federal Aviation Administration (FAA)",
     industry: "Defense & Aerospace",
     contractCeiling: 38000000,
@@ -432,8 +418,7 @@ export const ACTIVE_RFP_CONTRACTS: ActiveRFPContract[] = [
     naicsCode: "541512 - Computer Systems Design Services",
     setAside: "Full & Open Competition",
     placeOfPerformance: "Atlantic City, NJ / Mike Monroney Aeronautical Center, OK",
-    summary:
-      "Continuous streaming ingestion of ADS-B, radar, and sensor telemetry across 45,000 daily commercial flights to predict avionics degradation and optimize maintenance scheduling.",
+    summary: "Review ADS-B, radar and sensor data from 45,000 commercial flights a day to identify early signs of avionics wear and schedule maintenance.",
     mandatoryRequirements: [
       "FAA DO-178C and DO-254 software assurance compliance",
       "Real-time processing of streaming ADS-B data with sub-100ms anomaly response",

@@ -1,99 +1,32 @@
-import Image from "next/image";
+import { useId } from "react";
 
-interface AgintXLogoProps {
-  size?: "sm" | "md" | "lg" | "xl";
-  showWordmark?: boolean;
-  theme?: "light" | "dark" | "auto";
-  className?: string;
-}
-
-export default function AgintXLogo({
-  size = "md",
-  showWordmark = true,
-  theme = "light",
-  className = "",
-}: AgintXLogoProps) {
-  const sizes = {
-    sm: { mark: 30, text: 16, gap: 8 },
-    md: { mark: 38, text: 19, gap: 10 },
-    lg: { mark: 48, text: 24, gap: 12 },
-    xl: { mark: 64, text: 30, gap: 14 },
-  };
-  const s = sizes[size] || sizes.md;
-
-  const textColor = theme === "dark" ? "#FFFFFF" : "#0A0A0A";
-
+export default function AgintXLogo() {
+  const gradient = useId();
   return (
-    <span
-      className={`agintx-logo-badge ${className}`}
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: s.gap,
-        userSelect: "none",
-        textDecoration: "none",
-      }}
+    <svg
+      className="wordmark"
+      viewBox="7 15 109 38"
+      width="120"
+      height="42"
+      fill="#0a0a0b"
+      fillRule="evenodd"
+      role="img"
+      aria-label="AgintX"
     >
-      {/* ── Official AgintX Network X Mark ── */}
-      <span
-        style={{
-          position: "relative",
-          width: s.mark,
-          height: s.mark,
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flexShrink: 0,
-          transition: "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease",
-        }}
-      >
-        <Image
-          src="/agintx-logo.png"
-          alt="AgintX Mark"
-          width={s.mark}
-          height={s.mark}
-          priority
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
-            filter:
-              theme === "dark"
-                ? "drop-shadow(0 2px 10px rgba(56, 189, 248, 0.35))"
-                : "drop-shadow(0 2px 8px rgba(11, 27, 106, 0.18))",
-          }}
-        />
-      </span>
-
-      {/* ── Modern Wordmark ── */}
-      {showWordmark && (
-        <span
-          style={{
-            fontFamily: "var(--font, 'DM Sans', system-ui, sans-serif)",
-            fontWeight: 700,
-            fontSize: s.text,
-            letterSpacing: "-0.03em",
-            color: textColor,
-            lineHeight: 1,
-            display: "inline-flex",
-            alignItems: "baseline",
-          }}
-        >
-          agint
-          <span
-            style={{
-              color: "#2563EB",
-              fontWeight: 800,
-              marginLeft: "1px",
-              background: "linear-gradient(135deg, #2563EB 0%, #00D5FF 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            x
-          </span>
-        </span>
-      )}
-    </span>
+      <path d="M8.3 30.2C8.9 26.5 12.4 24.2 17.4 24.2C23 24.2 26 26.8 26 31.7V45H20.8V42.4C19.5 44.4 17.3 45.4 14.2 45.4C10.2 45.4 7.5 43.1 7.5 39.4C7.5 35.5 10.2 33.3 15.4 32.9L20.5 32.5V31.2C20.5 29.3 19.3 28.3 17.1 28.3C15.1 28.3 13.9 29 13.5 30.2ZM20.5 36L16.2 36.3C14.1 36.5 13 37.4 13 39C13 40.5 14.2 41.4 16 41.4C18.6 41.4 20.5 39.8 20.5 37.6Z" />
+      <path d="M42.7 24.6H48V43.1C48 48.9 44.1 52.1 37.9 52.1C32.4 52.1 28.9 49.7 28.4 46.1H33.9C34.4 47.4 35.9 48.1 38 48.1C40.9 48.1 42.5 46.6 42.5 43.9V40.8C41.4 43 39.2 44.3 36.3 44.3C31.1 44.3 27.9 40.4 27.9 34.3C27.9 28.1 31.1 24.2 36.4 24.2C39.3 24.2 41.6 25.6 42.7 27.9ZM33.6 34.3C33.6 37.8 35.3 40 38.1 40C40.9 40 42.6 37.8 42.6 34.3C42.6 30.9 40.9 28.6 38.1 28.6C35.3 28.6 33.6 30.8 33.6 34.3Z" />
+      <circle cx="53.8" cy="18.6" r="3.1" />
+      <path d="M51.1 24.6H56.6V45H51.1ZM59.9 24.6H65.2V27.9C66.4 25.5 68.5 24.2 71.5 24.2C76 24.2 78.5 27.1 78.5 31.9V45H73V33C73 30.2 71.7 28.8 69.3 28.8C66.9 28.8 65.4 30.6 65.4 33.2V45H59.9ZM83.1 19.7H88.6V24.6H92.7V28.8H88.6V38.5C88.6 40.3 89.4 41 91.3 41L92.7 40.9V44.9C91.9 45.1 90.8 45.2 89.7 45.2C85 45.2 83.1 43.5 83.1 39.5V28.8H80.3V24.6H83.1Z" />
+      <defs>
+        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#197dff" />
+          <stop offset="1" stopColor="#00b9ff" />
+        </linearGradient>
+      </defs>
+      <path
+        fill={`url(#${gradient})`}
+        d="M95 24.6H101.3L105.1 31.5L109 24.6H115.3L108.8 34.5L115.6 45H109.1L105 37.8L100.9 45H94.7L101.5 34.7Z"
+      />
+    </svg>
   );
 }

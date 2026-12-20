@@ -1,243 +1,166 @@
-.hero {
-  position: relative;
-  padding: 120px 0 64px;
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 16px;
   overflow: hidden;
 }
-
-.heroGlow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,229,255,0.07) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.heroH1 { margin-top: 12px; margin-bottom: 16px; }
-.heroDesc { max-width: 520px; margin: 0 auto; }
-
-/* ─── Tier Cards ───────────────────────────────── */
-.tiers { background: var(--navy-800); }
-
-.tierGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  align-items: flex-start;
-}
-
 .tierCard {
-  position: relative;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-2xl);
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  transition: border-color var(--transition-base);
+  padding: 32px clamp(20px, 2.4vw, 36px) 40px;
 }
-
-.tierCard:hover { border-color: var(--border-medium); }
-
+.tierCard + .tierCard {
+  border-left: 1px solid var(--border);
+}
 .tierHighlight {
-  border-color: var(--border-cyan);
-  background: linear-gradient(160deg, rgba(0,229,255,0.04) 0%, var(--bg-card) 60%);
-  box-shadow: var(--shadow-glow);
+  background: #f1f6ff;
+  box-shadow: inset 0 3px var(--accent);
 }
-
-.tierBadge {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-.tierHeader { display: flex; flex-direction: column; gap: 8px; }
-
 .tierName {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.tierPrice {
-  display: flex;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.tierPriceAmount {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  font-weight: 800;
+  font-size: 25px;
+  font-weight: 560;
   letter-spacing: -0.03em;
-  color: var(--text-primary);
 }
-
-.tierPricePeriod {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+.tierHighlight .tierName {
+  color: var(--accent);
 }
-
-.tierDesc {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
+.tierPrice {
+  margin: 18px 0 8px;
 }
-
-.tierCta {
-  width: 100%;
-  justify-content: center;
+.tierPriceAmount {
+  font-size: clamp(40px, 4vw, 56px);
+  line-height: 1.18;
+  font-weight: 535;
+  letter-spacing: -0.045em;
 }
-
+.tierPricePeriod,
+.tierDesc,
 .tierFeatures {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 15px;
 }
-
+.tierDesc {
+  min-height: 4.8em;
+}
+.tierCta {
+  margin-block: 18px 26px;
+  width: 100%;
+}
 .tierFeatureItem {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
+  margin-top: 10px;
 }
-
-/* ─── Comparison Table ─────────────────────────── */
+.tierFeatureItem svg {
+  flex-shrink: 0;
+}
+.compare {
+  margin: 96px 0;
+}
 .tableWrap {
-  overflow-x: auto;
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--border-subtle);
+  overflow: auto;
 }
-
 .table {
   width: 100%;
+  min-width: 660px;
   border-collapse: collapse;
-  font-size: 0.875rem;
 }
-
+.table th,
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
 .thFeature,
-.th {
-  padding: 16px 20px;
-  text-align: left;
-  font-weight: 600;
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  background: var(--navy-800);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.th { text-align: center; width: 160px; }
-
-.thHighlight {
-  background: rgba(0,229,255,0.04);
-  color: var(--cyan-400);
-  border-left: 1px solid var(--border-cyan);
-  border-right: 1px solid var(--border-cyan);
-}
-
-.groupRow td {
-  padding: 14px 20px 8px;
-  background: var(--navy-950);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.groupLabel {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.dataRow { border-bottom: 1px solid var(--border-subtle); }
-
-.dataRow:hover td { background: rgba(255,255,255,0.015); }
-
 .tdFeature {
-  padding: 14px 20px;
-  color: var(--text-secondary);
-  font-weight: 500;
-  min-width: 200px;
+  width: 37%;
+  text-align: left;
 }
-
+.th,
 .td {
-  padding: 14px 20px;
+  width: 21%;
   text-align: center;
-  vertical-align: middle;
+  font-size: 15px;
 }
-
-.td svg { margin: 0 auto; }
-
-.tdHighlight {
-  background: rgba(0,229,255,0.02);
-  border-left: 1px solid var(--border-cyan);
-  border-right: 1px solid var(--border-cyan);
+.thHighlight {
+  color: var(--accent);
 }
-
-.compareText {
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  font-weight: 500;
+.td svg {
+  margin: auto;
 }
-
-/* ─── FAQ ───────────────────────────────────────── */
-.faq { background: var(--navy-800); }
-
-.faqGrid {
+.groupLabel {
+  background: var(--bg-subtle);
+  font-weight: 580;
+}
+.dataRow:hover {
+  background: #f7faff;
+}
+.faq {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 8%;
+  padding: 0 0 110px;
 }
-
-.faqItem {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: 24px;
-  transition: border-color var(--transition-base);
+.faq details {
+  border-top: 1px solid var(--border);
 }
-
-.faqItem:hover { border-color: var(--border-medium); }
-
-.faqQ {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 10px;
-  line-height: 1.4;
-}
-
-.faqA {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-}
-
-/* ─── Enterprise CTA ───────────────────────────── */
-.enterpriseCtaInner {
+.faq summary {
+  cursor: pointer;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 40px;
-  padding: 40px 48px;
-  background: linear-gradient(135deg, var(--navy-700) 0%, var(--navy-800) 100%);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-2xl);
+  gap: 24px;
+  padding-block: 20px;
+  font-size: 18px;
+  font-weight: 530;
+  letter-spacing: -0.02em;
 }
-
-/* ─── Responsive ────────────────────────────────── */
-@media (max-width: 900px) {
-  .tierGrid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
-  .faqGrid { grid-template-columns: 1fr; }
-  .enterpriseCtaInner { flex-direction: column; align-items: flex-start; padding: 32px; }
+.faq summary::-webkit-details-marker {
+  display: none;
 }
-
-@media (max-width: 600px) {
-  .tierGrid { max-width: 100%; }
+.faq summary:after {
+  content: "+";
+  color: var(--accent);
+}
+.faq details[open] summary:after {
+  content: "−";
+}
+.faq p {
+  padding-bottom: 18px;
+  color: var(--text-secondary);
+}
+@media (max-width: 870px) {
+  .plans,
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .tierCard + .tierCard {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .tierDesc {
+    min-height: 0;
+  }
+  .faq h2 {
+    margin-bottom: 28px;
+  }
+  .compare {
+    margin: 64px 0;
+  }
+  .table td,
+  .table th {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+  .thFeature,
+  .tdFeature {
+    position: sticky;
+    left: 0;
+    background: white;
+    max-width: 145px;
+    box-shadow: 1px 0 var(--border);
+  }
+  .table {
+    min-width: 570px;
+  }
 }

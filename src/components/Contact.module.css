@@ -1,0 +1,49 @@
+.band {
+  background: #0a1934;
+  color: white;
+  overflow: hidden;
+}
+.layout {
+  padding-block: clamp(56px, 7vw, 108px);
+  position: relative;
+}
+.layout h2 {
+  max-width: 11em;
+  margin-bottom: 16px;
+}
+.drawing {
+  height: 101%;
+  position: absolute;
+  top: 0;
+  left: 59%;
+  color: #498aff;
+  pointer-events: none;
+}
+@media (max-width: 960px) {
+  .drawing {
+    left: 74%;
+  }
+  .layout h2 {
+    max-width: 70%;
+  }
+}
+@media (max-width: 600px) {
+  .drawing {
+    display: none;
+  }
+  .layout h2 {
+    max-width: none;
+  }
+}
+
+.layout p {
+  color: #cbd9f1;
+  font-size: 18px;
+  margin-bottom: 30px;
+  max-width: min(62%, 510px);
+}
+@media (max-width: 600px) {
+  .layout p {
+    max-width: none;
+  }
+}

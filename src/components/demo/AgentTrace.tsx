@@ -9,7 +9,7 @@ type Props = {
 
 export default function AgentTrace({ traces, revealed, running }: Props) {
   if (!running && revealed === 0) {
-    return <p className={styles.idle}>Run the agent to stream UHIC tool calls.</p>;
+    return <p className={styles.idle}>Run the agent to see which records it checks and what it finds.</p>;
   }
 
   return (

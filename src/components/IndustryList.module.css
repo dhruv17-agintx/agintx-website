@@ -1,0 +1,49 @@
+.list {
+  border-bottom: 1px solid var(--border);
+}
+.list a {
+  display: grid;
+  grid-template-columns: 40% 1fr auto;
+  align-items: center;
+  gap: 26px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  transition: color var(--transition);
+}
+.list span {
+  font-size: clamp(20px, 2vw, 29px);
+  font-weight: 530;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  transition: transform var(--transition-md);
+}
+.list svg {
+  transition: transform var(--transition-md);
+}
+.list p {
+  color: var(--text-secondary);
+  max-width: 495px;
+}
+.list a:hover {
+  color: var(--accent);
+}
+.list a:hover span {
+  transform: translateX(6px);
+}
+.list a:hover svg {
+  transform: translateX(4px);
+}
+@media (max-width: 780px) {
+  .list a {
+    grid-template-columns: 1fr 24px;
+    gap: 8px 16px;
+    padding: 22px 0;
+  }
+  .list svg {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .list p {
+    font-size: 15px;
+  }
+}
